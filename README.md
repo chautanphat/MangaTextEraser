@@ -66,7 +66,7 @@ Errors are returned as `{"error": "..."}`. Missing uploads, empty filenames, and
 | `models/custom_model.pt` | Trained YOLOv5 weights. |
 | `pyproject.toml`, `uv.lock` | Python dependencies and locked versions. |
 
-Training data, training scripts, and web templates are not bundled in this version. The [team repository](https://github.com/lftroq/MangaTextEraser) contains the training materials and a separate web implementation with batch upload, previews, and downloads. Its routes and fill behavior differ from this backend.
+Training data, training scripts, and web templates are not bundled in this version. The [web app and training materials](https://github.com/lftroq/MangaTextEraser) are available in a teammate's copy of the project. That version includes batch upload, previews, and downloads, with different routes and fill behavior from this backend.
 
 ## Reports and demo
 
@@ -74,11 +74,9 @@ The original Vietnamese team reports are included without edits:
 
 - [Technical report](TechnicalReport.pdf): data collection, label generation, YOLOv5 training, and evaluation.
 - [Software design report](SoftwareDesignReport.pdf): requirements, diagrams, interface designs, and testing.
-- [Report notes](docs/REPORT_NOTES.md): sources, reported results, and differences between the reports and this repository.
+- [Report notes](docs/REPORT_NOTES.md): training results and implementation details.
 - [Team demo video](https://github.com/lftroq/MangaTextEraser/blob/1296f7e66f0e1a1b0279e011f61af3313326657f/demo.mp4): demonstrates the separate team web app.
 
 ## Team
 
 Developed as a group project at Trần Đại Nghĩa High School for the Gifted, class 12CTin, by Vũ Gia Bảo, Trương Hoàng Long, Châu Tấn Phát, Đào Tuấn Sơn, Nguyễn Thị Phương Thảo, Lê Minh Tiến, and Lê Phú Trọng.
-
-The reports and project background come from [Lê Phú Trọng's repository](https://github.com/lftroq/MangaTextEraser). See the report notes for the exact source revision.

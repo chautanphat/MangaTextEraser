@@ -1,20 +1,13 @@
 # Report notes
 
-The two PDFs are the team's original Vietnamese reports, copied without edits from [lftroq/MangaTextEraser](https://github.com/lftroq/MangaTextEraser/tree/1296f7e66f0e1a1b0279e011f61af3313326657f). Their authorship, wording, figures, and results are preserved. This note explains how the reports relate to the backend in this repository.
+The PDFs are the team's original Vietnamese project reports and are included unchanged. The notes below describe the team's training work and the implementation in this repository.
 
 ## Original documents
 
-| Document | Contents | Original source |
-| --- | --- | --- |
-| [TechnicalReport.pdf](../TechnicalReport.pdf) | Data collection, difference-based annotation, model training, evaluation, and example outputs. | [Source PDF](https://github.com/lftroq/MangaTextEraser/blob/1296f7e66f0e1a1b0279e011f61af3313326657f/TechnicalReport.pdf) |
-| [SoftwareDesignReport.pdf](../SoftwareDesignReport.pdf) | Functional requirements, use-case/activity/component diagrams, wireframes, and testing. | [Source PDF](https://github.com/lftroq/MangaTextEraser/blob/1296f7e66f0e1a1b0279e011f61af3313326657f/SoftwareDesignReport.pdf) |
-
-Both files were checked against the source repository's Git blob IDs:
-
-```text
-87645c346562a11f74bb1af9fb0f258a5d4434cb  TechnicalReport.pdf
-ae35feb20b26268bb8d08421f75eced9fdc3815a  SoftwareDesignReport.pdf
-```
+| Document | Contents |
+| --- | --- |
+| [TechnicalReport.pdf](../TechnicalReport.pdf) | Data collection, difference-based annotation, model training, evaluation, and example outputs. |
+| [SoftwareDesignReport.pdf](../SoftwareDesignReport.pdf) | Functional requirements, use-case/activity/component diagrams, wireframes, and testing. |
 
 ## Training described in the technical report
 
@@ -38,9 +31,9 @@ The report's discussion of confidence thresholds does not configure this app. He
 
 ## What this repository implements
 
-This comparison uses backend revision [`707ea84`](https://github.com/chautanphat/MangaTextEraser/tree/707ea84000874f93afc7f1e6cf5e3aa9f37a232b) and team revision [`1296f7e`](https://github.com/lftroq/MangaTextEraser/tree/1296f7e66f0e1a1b0279e011f61af3313326657f).
+The shared project has two implementations: the [backend in this repository](https://github.com/chautanphat/MangaTextEraser/tree/707ea84000874f93afc7f1e6cf5e3aa9f37a232b) and the [web app in a teammate's copy](https://github.com/lftroq/MangaTextEraser/tree/1296f7e66f0e1a1b0279e011f61af3313326657f).
 
-| Area | This backend | Team web implementation |
+| Area | This backend | Web app in teammate's copy |
 | --- | --- | --- |
 | Entry point | Root `main.py`, port 5000. | `MangaTextEraser/main.py`, port 3000. |
 | Upload | `POST /process`, one multipart field named `image`. | `POST /` or `/final`, multiple files under `images[]`. |
@@ -50,9 +43,9 @@ This comparison uses backend revision [`707ea84`](https://github.com/chautanphat
 | Weights | `models/custom_model.pt`. | `MangaTextEraser/models/best.pt`. |
 | Training materials | Not included. | Includes `AI/yolov5/`, data, and preprocessing scripts. |
 
-The two weight files have the same Git blob ID, `0db9a735908102a4088c41224a068853a2f178f6`, despite their different names. This documentation update keeps the existing model, application code, helper files, and dependency files unchanged.
+Both implementations include the same trained weights under different filenames.
 
-The software design report describes the wider upload/preview/download workflow. Its requirements and screenshots describe the team project; they do not establish that those features are available in this backend.
+The software design report covers the full upload, preview, and download workflow. This repository contains the image-processing API; its browser templates are absent.
 
 ## API details
 
